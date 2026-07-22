@@ -65,22 +65,48 @@ const EducationManager = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const token = localStorage.getItem('token');
+    if (!token) {
+      alert('Authorization token missing. Please log in again.');
+      window.location.href = '/admin/login';
+      return;
+    }
+
     const url = editing ? `${API_URL}/api/education/${editing}` : `${API_URL}/api/education`;
     const method = editing ? 'PUT' : 'POST';
 
+    // Ensure form.type has a fallback
+    const payload = {
+      type: form.type || 'education',
+      ...form
+    };
+
     try {
-      await fetch(url, {
+      const response = await fetch(url, {
         method,
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify(form)
+        headers: { 
+          'Content-Type': 'application/json', 
+          'Authorization': `Bearer ${token}` 
+        },
+        body: JSON.stringify(payload)
       });
+
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        alert(`Failed to save: ${errData.message || 'Server error'}`);
+        if (response.status === 401) {
+          localStorage.removeItem('token');
+          window.location.href = '/admin/login';
+        }
+        return;
+      }
 
       setForm({});
       setEditing(null);
       setShowForm(false);
-      fetchEducation();
+      await fetchEducation();
     } catch (error) {
       console.error('Error saving education:', error);
+      alert('Network error while saving. Please try again.');
     }
   };
 
@@ -88,10 +114,15 @@ const EducationManager = () => {
     if (!confirm('Delete this entry?')) return;
     const token = localStorage.getItem('token');
     try {
-      await fetch(`${API_URL}/api/education/${id}`, {
+      const response = await fetch(`${API_URL}/api/education/${id}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        alert(`Failed to delete: ${errData.message || 'Server error'}`);
+        return;
+      }
       fetchEducation();
     } catch (error) {
       console.error('Error deleting education:', error);

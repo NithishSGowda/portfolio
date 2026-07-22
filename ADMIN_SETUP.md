@@ -23,7 +23,7 @@ cd server
 node -e "
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
-mongoose.connect('mongodb+srv://admin:admin123@mydb.mmybzmn.mongodb.net/portfolio').then(async () => {
+mongoose.connect('mongodb+srv://admin:Nithish2005@mydb.mmybzmn.mongodb.net/?retryWrites=true&w=majority').then(async () => {
   const User = mongoose.model('User', new mongoose.Schema({
     username: String,
     password: String,
