@@ -64,10 +64,10 @@ const Navbar = () => {
         if (window.location.pathname !== '/') {
             navigate('/');
             setTimeout(() => {
-                window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+                document.getElementById('root')?.scrollIntoView({ behavior: 'smooth', block: 'end' });
             }, 100);
         } else {
-            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+            document.getElementById('root')?.scrollIntoView({ behavior: 'smooth', block: 'end' });
         }
     };
 

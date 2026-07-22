@@ -7,7 +7,7 @@ const Footer = () => {
                 <div className="flex flex-col md:flex-row justify-between items-center gap-6">
                     <div 
                         className="flex items-center gap-2 cursor-pointer group"
-                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                        onClick={() => document.getElementById('root')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
                     >
                         <Terminal className="text-[var(--color-neon-green)] w-6 h-6 group-hover:scale-110 transition-transform" />
                         <span className="text-xl font-mono font-bold text-white tracking-wider glow-text group-hover:text-[var(--color-neon-green)] transition-colors">
