@@ -5,9 +5,12 @@ const Footer = () => {
         <footer className="border-t border-[var(--color-neon-green)]/20 bg-[var(--color-cyber-black)] pt-12 pb-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-                    <div className="flex items-center gap-2">
-                        <Terminal className="text-[var(--color-neon-green)] w-6 h-6" />
-                        <span className="text-xl font-mono font-bold text-white tracking-wider glow-text">
+                    <div 
+                        className="flex items-center gap-2 cursor-pointer group"
+                        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    >
+                        <Terminal className="text-[var(--color-neon-green)] w-6 h-6 group-hover:scale-110 transition-transform" />
+                        <span className="text-xl font-mono font-bold text-white tracking-wider glow-text group-hover:text-[var(--color-neon-green)] transition-colors">
                             <span className="text-[var(--color-neon-green)]">&lt;</span>
                             Nithish
                             <span className="text-[var(--color-neon-green)]"> /&gt;</span>

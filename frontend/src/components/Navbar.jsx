@@ -59,13 +59,25 @@ const Navbar = () => {
         setIsOpen(false);
     };
 
+    const handleLogoClick = (e) => {
+        e.preventDefault();
+        if (window.location.pathname !== '/') {
+            navigate('/');
+            setTimeout(() => {
+                window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+            }, 100);
+        } else {
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        }
+    };
+
     return (
         <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-[var(--color-cyber-black)]/90 backdrop-blur-md border-b border-[var(--color-neon-green)]/20 py-4 shadow-[0_4px_30px_rgba(0,255,65,0.1)]' : 'bg-transparent py-6'}`}>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center">
-                    <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer" onClick={(e) => handleNavClick(e, '#home')}>
-                        <Terminal className="text-[var(--color-neon-green)] w-8 h-8" />
-                        <span className="text-xl font-mono font-bold text-white tracking-wider glow-text hover:text-[var(--color-neon-green)] transition-colors">
+                    <div className="flex-shrink-0 flex items-center gap-2 cursor-pointer group" onClick={handleLogoClick}>
+                        <Terminal className="text-[var(--color-neon-green)] w-8 h-8 group-hover:scale-110 transition-transform" />
+                        <span className="text-xl font-mono font-bold text-white tracking-wider glow-text group-hover:text-[var(--color-neon-green)] transition-colors">
                             <span className="text-[var(--color-neon-green)]">&lt;</span>
                             Nithish
                             <span className="text-[var(--color-neon-green)]"> /&gt;</span>
