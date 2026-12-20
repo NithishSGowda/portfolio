@@ -3,7 +3,12 @@ import mongoose from 'mongoose';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import dns from 'dns';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import bcrypt from 'bcryptjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 import User from './models/User.js';
 import Project from './models/Project.js';
@@ -24,16 +29,29 @@ import certificationRoutes from './routes/certifications.js';
 import eventRoutes from './routes/events.js';
 import uploadRoutes from './routes/upload.js';
 import blogRoutes from './routes/blogs.js';
-
-dotenv.config();
+import contactRoutes from './routes/contact.js';
 
 const app = express();
 
+const allowedOrigins = new Set([
+  'https://nithishsgowda.github.io',
+  'https://nithishsgowda-portfolio.netlify.app',
+  process.env.FRONTEND_URL
+].filter(Boolean));
+
 app.use(cors({
-  origin: [
-    'https://nithishsgowda-portfolio.netlify.app',
-    process.env.FRONTEND_URL
-  ].filter(Boolean),
+  origin(origin, callback) {
+    // Allow file:// (null origin), any localhost / 127.0.0.1 port, and whitelisted production origins
+    if (
+      !origin ||
+      origin === 'null' ||
+      /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin) ||
+      allowedOrigins.has(origin)
+    ) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
   credentials: true
 }));
 app.use(express.json());
@@ -89,6 +107,7 @@ app.use('/api/certifications', certificationRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/blogs', blogRoutes);
+app.use('/api/contact', contactRoutes);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));

@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academics — Nithish S Gowda</title>
+  <meta name="description" content="Academic record, MIT Mysore B.E. CSE (IoT, Cybersecurity & Blockchain), USN 4MH23IC031, and semester-wise SGPA progression." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="three-backdrop" aria-hidden="true"></canvas>
+
+  <div style="position:fixed;top:1rem;left:1.25rem;z-index:40;"><a href="./index.html" class="btn btn-outline btn-sm">← Studio</a></div>
+
+  <main class="page-main" style="padding-top:4.5rem;">
+    <div class="container">
+      <header class="page-hero">
+        <div>
+          <span class="eyebrow">02 / Academic Record &middot; Brand Is Experience</span>
+          <h1>Education &amp; <span class="editorial-serif">Progress</span></h1>
+        </div>
+        <p class="page-hero-lead">
+          Maharaja Institute of Technology Mysore &mdash; B.E. in Computer Science &amp; Engineering (IoT, Cybersecurity &amp; Blockchain Technology), USN 4MH23IC031.
+        </p>
+      </header>
+
+      <!-- Academic Metrics -->
+      <section class="metrics-row" aria-label="Key academic figures">
+        <div class="glass-panel metric-card tilt-card">
+          <div class="metric-label">Current CGPA</div>
+          <div class="metric-value">7.00</div>
+          <div class="metric-sub">Out of 10.00 scale</div>
+        </div>
+        <div class="glass-panel metric-card tilt-card">
+          <div class="metric-label">Latest SGPA</div>
+          <div class="metric-value">8.09</div>
+          <div class="metric-sub">Semester 5</div>
+        </div>
+        <div class="glass-panel metric-card tilt-card">
+          <div class="metric-label">USN Identifier</div>
+          <div class="metric-value" style="font-size:clamp(1.1rem,1.9vw,1.5rem);">4MH23IC031</div>
+          <div class="metric-sub">MIT Mysore (2023–2027)</div>
+        </div>
+        <div class="glass-panel metric-card tilt-card">
+          <div class="metric-label">Pre-University (12th)</div>
+          <div class="metric-value">89%</div>
+          <div class="metric-sub">PCMC &middot; Karnataka State Board</div>
+        </div>
+      </section>
+
+      <!-- Interactive SGPA Chart + View Toggle -->
+      <section class="glass-panel chart-panel reveal" aria-label="Semester SGPA progression">
+        <div class="filter-bar" style="margin-bottom:0.75rem;">
+          <div>
+            <span class="eyebrow">Performance Trajectory</span>
+            <h2 class="section-title" style="font-size:clamp(1.45rem,2.8vw,2.1rem);margin-top:0.35rem;">
+              Semester-wise SGPA Progression
+            </h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Chart view toggle">
+            <button type="button" class="filter-tab active" data-chart-view="line">Line</button>
+            <button type="button" class="filter-tab" data-chart-view="bar">Bar</button>
+            <button type="button" class="filter-tab" data-chart-view="table">Table</button>
+          </div>
+        </div>
+        <div id="sgpa-view-container"></div>
+      </section>
+
+      <!-- Education Timeline -->
+      <section aria-label="Education timeline">
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <div>
+            <span class="eyebrow">Qualifications</span>
+            <h2 class="section-title" style="font-size:clamp(1.65rem,3.2vw,2.5rem);">Academic <span class="editorial-serif">Timeline</span></h2>
+          </div>
+        </div>
+        <div id="education-timeline" class="timeline-stack"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

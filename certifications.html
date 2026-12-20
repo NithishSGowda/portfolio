@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certifications &amp; Events — Nithish S Gowda</title>
+  <meta name="description" content="Conferences, hackathons, and certificates including SAP Inside Track 2025, IEEE Future Networks World Forum 2025, Jnana Cauvery 2K25, and Hackfinity." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="three-backdrop" aria-hidden="true"></canvas>
+
+  <div style="position:fixed;top:1rem;left:1.25rem;z-index:40;"><a href="./index.html" class="btn btn-outline btn-sm">← Studio</a></div>
+
+  <main class="page-main" style="padding-top:4.5rem;">
+    <div class="container">
+      <header class="page-hero">
+        <div>
+          <span class="eyebrow">04 / Recognition &middot; Vision Into Visual Language</span>
+          <h1>Events &amp; <span class="editorial-serif">Certificates</span></h1>
+        </div>
+        <p class="page-hero-lead">
+          Verified conference participation, state-level competitions, and hackathons—with interactive slide carousel, full event galleries, PDF access, and lightbox previews.
+        </p>
+      </header>
+
+      <!-- Event & Certificate Carousel -->
+      <section aria-label="Events and certificates carousel" style="margin-bottom:3.5rem;">
+        <div id="events-deck" class="deck-wrapper">
+          <div class="deck-viewport">
+            <div id="events-deck-track" class="deck-track"></div>
+          </div>
+          <div class="deck-controls">
+            <div class="deck-arrows">
+              <button type="button" class="circle-btn" data-deck-prev aria-label="Previous highlight">←</button>
+              <button type="button" class="circle-btn" data-deck-next aria-label="Next highlight">→</button>
+            </div>
+            <div class="deck-dots" role="tablist" aria-label="Highlight indicators"></div>
+            <div class="deck-counter" data-deck-counter>01 / 04</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Tabs + Grid -->
+      <section aria-label="Filterable events and certificates">
+        <div class="filter-bar">
+          <span class="eyebrow">Filter Archive</span>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active" data-event-filter="all">All (4)</button>
+            <button type="button" class="filter-tab" data-event-filter="conference">Conferences</button>
+            <button type="button" class="filter-tab" data-event-filter="hackathon">Hackathons</button>
+            <button type="button" class="filter-tab" data-event-filter="certificate">Certificates</button>
+          </div>
+        </div>
+
+        <div id="events-grid" class="events-grid" style="margin-top:0;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

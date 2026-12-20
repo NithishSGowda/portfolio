@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills — Nithish S Gowda</title>
+  <meta name="description" content="Technical skill clusters spanning Cybersecurity tools, programming languages, frameworks, and Linux/Docker infrastructure." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="three-backdrop" aria-hidden="true"></canvas>
+
+  <div style="position:fixed;top:1rem;left:1.25rem;z-index:40;"><a href="./index.html" class="btn btn-outline btn-sm">← Studio</a></div>
+
+  <main class="page-main" style="padding-top:4.5rem;">
+    <div class="container">
+      <header class="page-hero">
+        <div>
+          <span class="eyebrow">03 / Technical Arsenal &middot; Creativity. Strategy. Execution.</span>
+          <h1>Skills &amp; <span class="editorial-serif">Capabilities</span></h1>
+        </div>
+        <p class="page-hero-lead">
+          Swipe or click through each focused skill cluster below, or filter the complete breakdown across security tooling, programming, web frameworks, and systems.
+        </p>
+      </header>
+
+      <!-- Skill Cluster Slide Deck -->
+      <section aria-label="Skill cluster carousel" style="margin-bottom:3.5rem;">
+        <div id="skills-deck" class="deck-wrapper">
+          <div class="deck-viewport">
+            <div id="skills-deck-track" class="deck-track"></div>
+          </div>
+          <div class="deck-controls" style="margin-top:0;">
+            <div class="deck-arrows">
+              <button type="button" class="circle-btn" data-deck-prev aria-label="Previous skill cluster">←</button>
+              <button type="button" class="circle-btn" data-deck-next aria-label="Next skill cluster">→</button>
+            </div>
+            <div class="deck-dots" role="tablist" aria-label="Skill cluster indicators"></div>
+            <div class="deck-counter" data-deck-counter>01 / 04</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Tabs + All Clusters Grid -->
+      <section aria-label="Filterable skill clusters">
+        <div class="filter-bar">
+          <span class="eyebrow">Filter by Cluster</span>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active" data-skill-filter="all">All Clusters</button>
+            <button type="button" class="filter-tab" data-skill-filter="cybersecurity">Cybersecurity Tools</button>
+            <button type="button" class="filter-tab" data-skill-filter="programming">Programming</button>
+            <button type="button" class="filter-tab" data-skill-filter="frameworks">Frameworks</button>
+            <button type="button" class="filter-tab" data-skill-filter="infrastructure">Systems &amp; Platforms</button>
+          </div>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

@@ -1,64 +1,64 @@
-# Cybersecurity Portfolio Website
+# Nithish S Gowda — 3D Dark-Emerald Glass Portfolio
 
-A modern, premium, hacker-style portfolio built for Cybersecurity Engineers, AI Researchers, and Python Developers.
+Interactive portrait-first editorial portfolio built with a glossy dark-emerald glass aesthetic, 8-card circular radial navigation, 3D extruded typography with pointer parallax, branching skill sub-cards, full-screen in-place views, and a hidden Admin Console.
 
-## Tech Stack
-- **Frontend Framework**: React (via Vite)
-- **Styling**: Tailwind CSS v4 (with custom CSS variables and glassmorphism)
-- **Animations**: Framer Motion
-- **Icons**: Lucide React
-- **Routing**: React Router DOM (Ready for multi-page expansion)
+## Project Structure
 
-## Features
-- **Cyber/Hacker Theme**: Uses a dark mode palette (`var(--color-cyber-black)`) with neon green and blue accents.
-- **Micro-interactions**: Smooth scroll, hover states, glassmorphism cards, and text gradients.
-- **Responsive Navigation**: Full mobile support with a collapsible menu.
-- **Framer Motion Elements**: Includes enter animations and scroll-based reveals.
-- **Typing Effect**: A terminal-style typing animation for the Hero section.
+```text
+portfolio/
+├── index.html              # Single-screen 3D radial studio (8 circular cards)
+├── about.html              # Standalone About Me page
+├── projects.html           # Standalone Projects page
+├── academics.html          # Standalone Academics & SGPA chart page
+├── skills.html             # Standalone Skills page
+├── certifications.html     # Standalone Events & Certificates page
+├── contact.html            # Standalone Contact page
+├── css/
+│   └── style.css           # Unified dark-emerald glass theme & 3D animations
+├── js/
+│   ├── data.js             # Single source of truth for portfolio content
+│   └── app.js              # Radial menus, 3D transitions, modals, charts & Admin Console
+├── assets/
+│   ├── portrait.png        # Beige blazer transparent cutout (watermark removed)
+│   ├── favicon.svg
+│   ├── hackfinity-certificate.pdf
+│   └── *.png               # Project screenshots & event photos
+├── backend/                # Express + Mongoose API connected to MongoDB Atlas (portfolidb)
+│   ├── .env                # Local environment config (gitignored)
+│   ├── server.js           # API server + automatic admin init & initial seeding
+│   ├── initialData.js      # Default database seed records
+│   ├── testMongoConn.js    # MongoDB Atlas connection diagnostic script
+│   ├── middleware/         # JWT auth middleware
+│   ├── models/             # User, Project, Education, Skill, Certification, Event, Blog
+│   └── routes/             # REST API routes
+├── blog-assets/            # Original Hashnode markdown blog post & CSS source
+└── frontend/               # Legacy React + Vite frontend (retained for archival reference)
+```
 
----
+## Running Locally
 
-## 🚀 How to Run Locally
+### Frontend (3D Static Portfolio — No Backend Required)
+Open `index.html` with any static server, e.g.:
+```powershell
+python -m http.server 4173
+```
+Then visit `http://localhost:4173`.
 
-1. **Prerequisites**: Ensure you have Node.js (v18+) installed.
-2. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
-3. **Run the Development Server**:
-   ```bash
-   npm run dev
-   ```
-4. **View**: Open `http://localhost:5173` in your browser.
+### Hidden Admin Console
+Open with **`Ctrl + Shift + A`**, **`Ctrl + Shift + N`** (if not intercepted by your browser for Incognito), **`?admin=1`**, or **triple-clicking the `Click Portrait` cue pill**.
+- Full **Edit / Add / Delete** for `Profile & About`, `Projects`, `Skills`, `Academics`, `Events`, `Papers`, `Blogs`, and `Inbox`.
+- Saves immediately to `localStorage` and includes **`Export data.js ↓`** to commit updates straight to GitHub Pages.
 
----
+### Backend (Express + MongoDB Atlas)
+```powershell
+cd backend
+npm install
+node testMongoConn.js   # Verify MongoDB Atlas connectivity
+node server.js          # Start API server on port 5000
+```
 
-## 🌐 How to Deploy to Vercel
-
-The application is built with Vite and comes completely deployment-ready for Vercel.
-
-**Method 1: Vercel CLI (Quickest)**
-1. Install the Vercel CLI globally: `npm i -g vercel`
-2. Run `vercel` in the project directory.
-3. Follow the prompts. It will automatically detect the Vite build settings.
-
-**Method 2: Vercel Dashboard (GitHub Integration)**
-1. Push this repository to GitHub.
-2. Log into [Vercel](https://vercel.com).
-3. Click **Add New** -> **Project**.
-4. Import your GitHub repository.
-5. Vercel will auto-detect **Vite**.
-6. Click **Deploy**.
-
----
-
-## 🛠 Project Structure & Placeholders
-
-- `src/components/`: Contains all reusable UI components (Hero, About, Skills, Projects, etc.).
-- `src/index.css`: Houses Tailwind v4 configuration, custom CSS variables, and utility classes like `.glass-card`.
-- **Placeholder Assets**: 
-  - To add real project images, modify `Projects.jsx` and replace the placeholder `div` with an `img` tag pointing to `src/assets/`.
-  - To define the resume download, ensure `resume.pdf` is placed in the `public/` folder, and it will be accessible at `/resume.pdf`.
+## Deployment (GitHub Pages)
+All asset and script paths use relative `./` URLs, so the root folder deploys directly to GitHub Pages (`/portfolio/` or custom domain) with no build step.
 
 ## Author
-Template developed by AI Assistant for Nithish.
+**Nithish S Gowda** — B.E. CSE (IoT, Cybersecurity & Blockchain Technology), MIT Mysore (`USN: 4MH23IC031`)

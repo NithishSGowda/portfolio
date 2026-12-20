@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Me — Nithish S Gowda</title>
+  <meta name="description" content="About Nithish S Gowda — B.E. CSE (IoT, Cybersecurity & Blockchain Technology) at MIT Mysore, USN 4MH23IC031." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="three-backdrop" aria-hidden="true"></canvas>
+
+  <div style="position:fixed;top:1rem;left:1.25rem;z-index:40;"><a href="./index.html" class="btn btn-outline btn-sm">← Studio</a></div>
+
+  <main class="page-main" style="padding-top:4.5rem;">
+    <div class="container">
+      <header class="page-hero">
+        <div>
+          <span class="eyebrow">01 / Profile &middot; Designing the Future</span>
+          <h1>About <span class="editorial-serif">Me</span></h1>
+        </div>
+        <p class="page-hero-lead">
+          Nithish S Gowda — Computer Science undergraduate at Maharaja Institute of Technology Mysore specializing in IoT, Cybersecurity &amp; Blockchain Technology.
+        </p>
+      </header>
+
+      <div class="editorial-grid" style="align-items:start;">
+        <!-- Portrait Card -->
+        <article class="glass-panel editorial-card col-span-5" style="text-align:center;">
+          <div style="border-radius:var(--radius-md);overflow:hidden;border:1px solid var(--border-hairline);background:radial-gradient(ellipse at 50% 25%, #1c472e 0%, #0b2215 100%);padding:1rem 1rem 0;">
+            <img
+              src="./assets/portrait.png"
+              alt="Nithish S Gowda"
+              style="width:100%;max-height:420px;object-fit:contain;object-position:bottom center;margin:0 auto;"
+            />
+          </div>
+          <div style="margin-top:1.15rem;">
+            <h2 style="font-family:var(--font-display);font-size:1.35rem;font-weight:800;text-transform:uppercase;letter-spacing:-0.02em;">Nithish S Gowda</h2>
+            <p class="mono" style="font-size:0.74rem;color:var(--ink-muted);margin-top:0.25rem;">USN 4MH23IC031 &middot; MIT Mysore (2023–2027)</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.45rem;margin-top:0.9rem;">
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">AI Security</span>
+              <span class="tag">Python</span>
+              <span class="tag">Blockchain</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Biography & Objective -->
+        <div class="col-span-7" style="display:flex;flex-direction:column;gap:1.25rem;">
+          <article class="glass-panel editorial-card">
+            <span class="eyebrow">Biography</span>
+            <h3 style="margin-top:0.65rem;">Building Secure Systems with Clarity</h3>
+            <p style="margin-top:0.75rem;">
+              I am currently pursuing a Bachelor of Engineering in Computer Science &amp; Engineering (IoT, Cybersecurity, and Blockchain Technology) at Maharaja Institute of Technology Mysore.
+            </p>
+            <p style="margin-top:0.85rem;">
+              My journey started with writing simple Python automation scripts and evolved into analyzing complex web applications to understand how vulnerabilities emerge. I believe building secure software requires thinking like an attacker while communicating findings clearly to developers.
+            </p>
+            <p style="margin-top:0.85rem;">
+              Alongside cybersecurity, I explore Blockchain fundamentals—decentralized systems, cryptographic security, and distributed ledgers—and enjoy crafting clean, responsive frontends and editorial interfaces.
+            </p>
+            <div style="margin-top:1.25rem;padding:1rem 1.15rem;border-radius:var(--radius-md);border:1px solid var(--border-hairline);background:rgba(8,26,15,0.52);">
+              <span class="mono" style="font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-muted);">Current Focus &amp; Objective</span>
+              <p style="margin-top:0.35rem;color:var(--ink-primary);font-weight:500;">
+                Researching how Large Language Models (LLMs) can be secured and harnessed to automate vulnerability detection, threat explanation, and remediation—seeking opportunities to contribute to security engineering products and resilient backend systems.
+              </p>
+            </div>
+          </article>
+
+          <article class="glass-panel editorial-card">
+            <span class="eyebrow">Focus Areas</span>
+            <div class="pillar-list">
+              <div class="pillar-item">
+                <h4>Cybersecurity</h4>
+                <p>Vulnerability assessment, HTTP header inspection, and defensive web architecture.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>AI Security</h4>
+                <p>LLM-assisted threat explanation, secure coding copilots, and automated triage.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>Python Systems</h4>
+                <p>Automated scanning pipelines, Flask APIs, and Streamlit research dashboards.</p>
+              </div>
+              <div class="pillar-item">
+                <h4>Web &amp; IoT</h4>
+                <p>Responsive interfaces, OWASP awareness, and standalone ESP32 embedded builds.</p>
+              </div>
+            </div>
+            <div class="deck-actions" style="margin-top:1.5rem;">
+              <a href="./projects.html" class="btn btn-primary btn-sm">Explore Projects →</a>
+              <a href="./contact.html" class="btn btn-outline btn-sm">Contact Me</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

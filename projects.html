@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Nithish S Gowda</title>
+  <meta name="description" content="Cybersecurity scanners, AI Security Copilot, and IoT systems built by Nithish S Gowda." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="three-backdrop" aria-hidden="true"></canvas>
+
+  <div style="position:fixed;top:1rem;left:1.25rem;z-index:40;"><a href="./index.html" class="btn btn-outline btn-sm">← Studio</a></div>
+
+  <main class="page-main" style="padding-top:4.5rem;">
+    <div class="container">
+      <header class="page-hero">
+        <div>
+          <span class="eyebrow">01 / Selected Builds &middot; Designing the Future</span>
+          <h1>Project <span class="editorial-serif">Archive</span></h1>
+        </div>
+        <p class="page-hero-lead">
+          Automated web vulnerability scanners, LLM-assisted defensive tools, and standalone embedded IoT experiments. Use the slide switcher or filter grid to inspect each build.
+        </p>
+      </header>
+
+      <!-- Project Slide Switcher -->
+      <section aria-label="Project slide switcher" style="margin-bottom:3.5rem;">
+        <div id="projects-deck" class="deck-wrapper">
+          <div class="deck-viewport">
+            <div id="projects-deck-track" class="deck-track"></div>
+          </div>
+          <div class="deck-controls">
+            <div class="deck-arrows">
+              <button type="button" class="circle-btn" data-deck-prev aria-label="Previous project">←</button>
+              <button type="button" class="circle-btn" data-deck-next aria-label="Next project">→</button>
+            </div>
+            <div class="deck-dots" role="tablist" aria-label="Project slide indicators"></div>
+            <div class="deck-counter" data-deck-counter>01 / 04</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filter Bar + Full Project Grid -->
+      <section aria-label="Filterable project grid">
+        <div class="filter-bar">
+          <span class="eyebrow">Browse by Discipline</span>
+          <div class="filter-tabs" role="tablist">
+            <button type="button" class="filter-tab active" data-project-filter="all">All (4)</button>
+            <button type="button" class="filter-tab" data-project-filter="security">Web Security</button>
+            <button type="button" class="filter-tab" data-project-filter="ai">AI Security</button>
+            <button type="button" class="filter-tab" data-project-filter="iot">IoT &amp; Embedded</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" style="margin-top:0;"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

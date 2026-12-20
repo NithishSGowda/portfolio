@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nithish S Gowda — Sculptural 3D Editorial Portfolio</title>
+  <meta name="description" content="Monochrome sculptural 3D editorial portfolio of Nithish S Gowda — Cybersecurity, AI Security, Blockchain & Systems Engineering at MIT Mysore." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="three-backdrop" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- PURE STUDIO STAGE: ONLY NITHISH'S PORTRAIT + HORIZONTAL NAME BEHIND IT; CLICK PORTRAIT TO REVEAL 6 CIRCULAR BOXES -->
+    <section class="hero-editorial radial-stage-section">
+      <!-- Massive Horizontal Name in Background Behind Portrait -->
+      <div class="bg-name-banner" aria-hidden="true">
+        <span>NITHISH S GOWDA</span>
+      </div>
+
+      <div class="radial-stage" id="radial-stage">
+        <!-- Faint Circular Orbit Guide (appears when expanded) -->
+        <div class="radial-orbit-guide" aria-hidden="true"></div>
+
+        <!-- Central Interactive Portrait Trigger -->
+        <button
+          type="button"
+          class="portrait-trigger"
+          id="portrait-trigger"
+          aria-expanded="false"
+          aria-label="Click portrait to toggle circular portfolio cards"
+        >
+          <div class="portrait-halo" aria-hidden="true"></div>
+          <img
+            id="hero-portrait"
+            src="./assets/portrait.png"
+            alt="Nithish S Gowda"
+            class="portrait-cutout-main"
+            draggable="false"
+          />
+          <span class="mono portrait-click-cue" id="portrait-click-cue">Click Portrait</span>
+        </button>
+
+        <!-- 8 Floating Window Boxes Arranged Circularly Around the Portrait (4 Left + 4 Right) -->
+        <div class="radial-cards-ring" id="radial-cards-ring" role="navigation" aria-label="Portfolio sections">
+          <button type="button" class="ui-window nav-box radial-card" style="--angle: -128deg;" data-open-panel="about" data-portal-label="01 / ABOUT ME">
+            <div class="ui-win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>01 / ABOUT ME</span>
+            </div>
+            <div class="ui-win-body">
+              <div class="ui-win-title nav-box-title">About Me</div>
+              <div class="ui-win-sub nav-box-sub">Cybersecurity, AI Security &amp; Blockchain at MIT Mysore.</div>
+              <div class="nav-box-cta">Open &rarr;</div>
+            </div>
+          </button>
+
+          <button type="button" class="ui-window nav-box dark radial-card" style="--angle: -160deg;" data-open-panel="projects" data-portal-label="02 / PROJECTS">
+            <div class="ui-win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>02 / PROJECTS</span>
+            </div>
+            <div class="ui-win-body">
+              <div class="ui-win-title nav-box-title">Projects</div>
+              <div class="ui-win-sub nav-box-sub">Cerberus Scanner, AI Security Copilot, SecureScan Pro &amp; ESP32.</div>
+              <div class="nav-box-cta">Open &rarr;</div>
+            </div>
+          </button>
+
+          <button type="button" class="ui-window nav-box radial-card" style="--angle: 160deg;" data-open-panel="academics" data-portal-label="03 / ACADEMICS">
+            <div class="ui-win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>03 / ACADEMICS</span>
+            </div>
+            <div class="ui-win-body">
+              <div class="ui-win-title nav-box-title">Academics</div>
+              <div class="ui-win-sub nav-box-sub">MIT Mysore &middot; USN 4MH23IC031 &middot; CGPA 7.00 &middot; Sem 5: 8.09.</div>
+              <div class="nav-box-cta">Open &rarr;</div>
+            </div>
+          </button>
+
+          <button type="button" class="ui-window nav-box dark radial-card" style="--angle: 128deg;" data-open-panel="papers" data-portal-label="04 / PAPERS PUBLISHED">
+            <div class="ui-win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>04 / PAPERS</span>
+            </div>
+            <div class="ui-win-body">
+              <div class="ui-win-title nav-box-title">Papers Published</div>
+              <div class="ui-win-sub nav-box-sub">Research publications, IEEE papers &amp; security articles.</div>
+              <div class="nav-box-cta">Open &rarr;</div>
+            </div>
+          </button>
+
+          <button type="button" class="ui-window nav-box radial-card" style="--angle: -52deg;" data-open-panel="skills" data-portal-label="05 / SKILLS">
+            <div class="ui-win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>05 / SKILLS</span>
+            </div>
+            <div class="ui-win-body">
+              <div class="ui-win-title nav-box-title">Skills</div>
+              <div class="ui-win-sub nav-box-sub">Kali Linux, Nmap, Burp Suite, Python, React, Flask &amp; Docker.</div>
+              <div class="nav-box-cta">Open &rarr;</div>
+            </div>
+          </button>
+
+          <button type="button" class="ui-window nav-box dark radial-card" style="--angle: -20deg;" data-open-panel="events" data-portal-label="06 / EVENTS ATTENDED">
+            <div class="ui-win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>06 / EVENTS</span>
+            </div>
+            <div class="ui-win-body">
+              <div class="ui-win-title nav-box-title">Events Attended</div>
+              <div class="ui-win-sub nav-box-sub">SAP Inside Track 2025, IEEE FNWF, Jnana Cauvery &amp; Hackfinity.</div>
+              <div class="nav-box-cta">Open &rarr;</div>
+            </div>
+          </button>
+
+          <button type="button" class="ui-window nav-box radial-card" style="--angle: 20deg;" data-open-panel="blogs" data-portal-label="07 / BLOGS">
+            <div class="ui-win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>07 / BLOGS</span>
+            </div>
+            <div class="ui-win-body">
+              <div class="ui-win-title nav-box-title">Blogs</div>
+              <div class="ui-win-sub nav-box-sub">Home SOC with Wazuh &amp; ELK, cybersecurity writeups &amp; notes.</div>
+              <div class="nav-box-cta">Open &rarr;</div>
+            </div>
+          </button>
+
+          <button type="button" class="ui-window nav-box dark radial-card" style="--angle: 52deg;" data-open-panel="contact" data-portal-label="08 / CONTACT ME">
+            <div class="ui-win-bar">
+              <span class="win-dots"><i></i><i></i><i></i></span>
+              <span>08 / CONTACT ME</span>
+            </div>
+            <div class="ui-win-body">
+              <div class="ui-win-title nav-box-title">Contact Me</div>
+              <div class="ui-win-sub nav-box-sub">Open for internships, research &amp; collaborations.</div>
+              <div class="nav-box-cta">Open &rarr;</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/three@0.149.0/build/three.min.js" defer></script>
+  <script src="./js/data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</body>
+</html>
