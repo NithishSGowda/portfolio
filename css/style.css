@@ -1192,58 +1192,134 @@ button {
 }
 
 @media (max-width: 960px) {
-  .bg-name-banner span {
-    font-size: clamp(2.1rem, 11vw, 4.5rem);
+  .bg-name-banner {
+    inset: 0;
+    transition: height 0.55s var(--ease-editorial);
   }
 
-  .radial-stage {
+  .radial-stage-section.has-open .bg-name-banner {
+    bottom: auto;
+    height: clamp(250px, 41vh, 380px);
+  }
+
+  .bg-name-banner span,
+  .sub-radial-section .bg-name-banner span {
+    font-size: clamp(1.35rem, 6.4vw, 3.8rem);
+    letter-spacing: -0.02em;
+  }
+
+  .radial-stage,
+  .sub-radial-section .radial-stage,
+  .sub-radial-section.skills-single-screen .radial-stage {
+    width: 100%;
     height: auto;
-    min-height: 100vh;
-    padding: 2rem 1rem;
+    min-height: 100dvh;
+    padding: 1.5rem 0.9rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 1.25rem;
+    gap: 0;
   }
 
-  .radial-orbit-guide {
+  .sub-radial-section .radial-stage,
+  .sub-radial-section.skills-single-screen .radial-stage {
+    padding-bottom: 5rem;
+  }
+
+  .radial-orbit-guide,
+  .sub-radial-section .radial-orbit-guide {
     display: none;
   }
 
-  .portrait-trigger {
-    height: clamp(280px, 46vh, 420px);
+  .portrait-trigger,
+  .sub-radial-section .portrait-trigger {
+    height: clamp(230px, 37vh, 360px);
   }
 
   .radial-cards-ring {
     position: static;
     width: 100%;
     max-width: 560px;
-    display: none;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin-top: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: max-height 0.55s var(--ease-editorial), opacity 0.35s ease, margin-top 0.45s var(--ease-editorial);
   }
 
   .radial-stage.radial-open .radial-cards-ring {
-    display: grid;
+    margin-top: 1.15rem;
+    max-height: 1100px;
+    overflow: visible;
+    opacity: 1;
     pointer-events: auto;
   }
 
   .radial-card,
+  .ui-window.nav-box.radial-card,
+  .radial-card.skill-tree-card {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 98px;
+    margin: 0 !important;
+    opacity: 0;
+    pointer-events: none;
+    transform: perspective(900px) translate3d(0, 24px, -60px) rotateX(14deg) scale(0.84);
+    transition:
+      transform 0.62s cubic-bezier(0.16, 1.14, 0.3, 1),
+      opacity 0.38s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+  }
+
   .radial-stage.radial-open .radial-card,
-  .radial-stage.radial-open .radial-card:hover {
-    position: static;
-    width: 100%;
-    margin: 0;
-    transform: none;
+  .radial-stage.radial-open .ui-window.nav-box.radial-card,
+  .radial-stage.radial-open .radial-card.skill-tree-card {
     opacity: 1;
     pointer-events: auto;
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+
+  .radial-stage.radial-open .radial-card:hover,
+  .ui-window.nav-box.radial-card.card-returning {
+    transform: scale(1.03) !important;
+  }
+
+  .ui-window.nav-box.radial-card.card-launching {
+    transform: scale(1.06) !important;
+  }
+
+  .studio-modal-content:has(.sub-radial-section) {
+    height: 100dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sub-radial-section,
+  .sub-radial-section.skills-single-screen {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
   }
 }
 
-@media (max-width: 560px) {
-  .radial-stage.radial-open .radial-cards-ring {
-    grid-template-columns: 1fr;
+@media (max-width: 440px) {
+  .radial-card .ui-win-body {
+    padding: 0.72rem 0.78rem;
+  }
+
+  .radial-card .ui-win-title {
+    font-size: 0.88rem;
+  }
+
+  .radial-card .ui-win-desc {
+    font-size: 0.72rem;
   }
 }
 
