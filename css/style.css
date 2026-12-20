@@ -1109,20 +1109,7 @@ button {
 }
 
 .portrait-click-cue {
-  position: absolute;
-  bottom: 1.25rem;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 0.42rem 0.95rem;
-  border-radius: var(--radius-pill);
-  background: rgba(34, 42, 30, 0.9);
-  color: #f4f6f0;
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 0 10px 26px rgba(34, 42, 30, 0.24);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  display: none !important;
 }
 
 .radial-stage.radial-open .portrait-click-cue {

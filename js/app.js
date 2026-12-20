@@ -1420,7 +1420,7 @@
       stage.classList.toggle('radial-open', open);
       if (section) section.classList.toggle('has-open', open);
       trigger.setAttribute('aria-expanded', String(open));
-      if (cue) cue.textContent = open ? 'Click to Close' : 'Click Portrait';
+      if (cue) cue.style.display = 'none';
     };
 
     trigger.addEventListener('click', () => {
@@ -1822,8 +1822,7 @@
             <button type="button" class="portrait-trigger" data-sub-portrait-trigger aria-expanded="true" aria-label="Toggle circular project cards">
               <div class="portrait-halo" aria-hidden="true"></div>
               <img src="./assets/portrait.png" alt="${escapeHtml(p.name)}" class="portrait-cutout-main" draggable="false" />
-              <span class="mono portrait-click-cue" data-sub-cue>Click to Close</span>
-            </button>
+              </button>
             <div class="radial-cards-ring" role="navigation" aria-label="Project cards">
               ${projects
                 .slice(0, 4)
@@ -1852,8 +1851,7 @@
             <button type="button" class="portrait-trigger" data-sub-portrait-trigger aria-expanded="true" aria-label="Toggle circular academic cards">
               <div class="portrait-halo" aria-hidden="true"></div>
               <img src="./assets/portrait.png" alt="${escapeHtml(p.name)}" class="portrait-cutout-main" draggable="false" />
-              <span class="mono portrait-click-cue" data-sub-cue>Click to Close</span>
-            </button>
+              </button>
             <div class="radial-cards-ring" role="navigation" aria-label="Academic cards">
               <button type="button" class="ui-window nav-box radial-card" style="--angle:-145deg;" data-radial-academic="be">
                 <div class="ui-win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span>01 / DEGREE</span></div>
@@ -1907,8 +1905,7 @@
             <button type="button" class="portrait-trigger" data-sub-portrait-trigger aria-expanded="true" aria-label="Toggle circular skill cards">
               <div class="portrait-halo" aria-hidden="true"></div>
               <img src="./assets/portrait.png" alt="${escapeHtml(p.name)}" class="portrait-cutout-main" draggable="false" />
-              <span class="mono portrait-click-cue" data-sub-cue>Click to Close</span>
-            </button>
+              </button>
             <div class="radial-cards-ring" role="navigation" aria-label="Skill cluster branch cards">
               ${clusters
                 .slice(0, 4)
@@ -1939,8 +1936,7 @@
             <button type="button" class="portrait-trigger" data-sub-portrait-trigger aria-expanded="true" aria-label="Toggle circular event cards">
               <div class="portrait-halo" aria-hidden="true"></div>
               <img src="./assets/portrait.png" alt="${escapeHtml(p.name)}" class="portrait-cutout-main" draggable="false" />
-              <span class="mono portrait-click-cue" data-sub-cue>Click to Close</span>
-            </button>
+              </button>
             <div class="radial-cards-ring" role="navigation" aria-label="Event cards">
               ${events
                 .slice(0, 4)
@@ -1971,8 +1967,7 @@
             <button type="button" class="portrait-trigger" data-sub-portrait-trigger aria-expanded="true" aria-label="Toggle circular paper cards">
               <div class="portrait-halo" aria-hidden="true"></div>
               <img src="./assets/portrait.png" alt="${escapeHtml(p.name)}" class="portrait-cutout-main" draggable="false" />
-              <span class="mono portrait-click-cue" data-sub-cue>Click to Close</span>
-            </button>
+              </button>
             <div class="radial-cards-ring" role="navigation" aria-label="Published paper cards">
               ${
                 papers.length
@@ -2076,7 +2071,7 @@
         stage.classList.toggle('radial-open', open);
         if (section) section.classList.toggle('has-open', open);
         trigger.setAttribute('aria-expanded', String(open));
-        if (cue) cue.textContent = open ? 'Click to Close' : 'Click Portrait';
+        if (cue) cue.style.display = 'none';
       };
 
       trigger.addEventListener('click', () => {
