@@ -1162,6 +1162,15 @@
   /* --------------------------------------------------------------------------
      Page: Contact (contact.html) — Copy Email + Validation
   -------------------------------------------------------------------------- */
+  const PROD_API_URL = 'https://portfolio-6o6r.onrender.com';
+  function getApiBaseUrl() {
+    const custom = window.PORTFOLIO_API_URL || localStorage.getItem('portfolio_api_url');
+    if (custom) return custom.replace(/\/+$/, '');
+    const host = window.location.hostname;
+    const isLocal = !host || host === 'localhost' || host === '127.0.0.1';
+    return isLocal ? 'http://localhost:5000' : PROD_API_URL;
+  }
+
   function initContactPage() {
     const form = document.getElementById('contact-form');
     const copyBtn = document.getElementById('copy-email-btn');
@@ -1240,7 +1249,7 @@
 
       const submitBtn = form.querySelector('button[type="submit"]');
       const status = document.getElementById('form-status');
-      const apiBase = localStorage.getItem('portfolio_api_url') || 'http://localhost:5000';
+      const apiBase = getApiBaseUrl();
 
       if (submitBtn) {
         submitBtn.disabled = true;
@@ -2194,7 +2203,7 @@
     if (!container) return;
     const jwtToken = sessionStorage.getItem('portfolio_admin_jwt_v1');
     const isUnlocked = Boolean(jwtToken && jwtToken.split('.').length === 3);
-    const apiBase = (window.PORTFOLIO_API_URL || localStorage.getItem('portfolio_api_url') || 'http://localhost:5000').replace(/\/+$/, '');
+    const apiBase = getApiBaseUrl();
 
     if (!isUnlocked) {
       const savedEmail = localStorage.getItem('portfolio_admin_email_v1') || '';
