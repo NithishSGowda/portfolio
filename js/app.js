@@ -1309,9 +1309,9 @@
       backdrop.setAttribute('aria-modal', 'true');
       backdrop.innerHTML = `
         <div class="studio-modal-window">
-          <button type="button" class="studio-back-circle" id="studio-modal-close" aria-label="Go back" title="Back to Studio">←</button>
           <div class="studio-modal-content" id="studio-modal-content"></div>
         </div>
+        <button type="button" class="studio-back-circle" id="studio-modal-close" aria-label="Go back" title="Back to Studio">←</button>
       `;
       document.body.appendChild(backdrop);
 

@@ -1301,6 +1301,12 @@ button {
     -webkit-overflow-scrolling: touch;
   }
 
+  .studio-modal-backdrop,
+  .studio-modal-window {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
   .sub-radial-section,
   .sub-radial-section.skills-single-screen {
     height: auto;
@@ -1844,10 +1850,10 @@ body.modal-stage-active .radial-stage-section:not(.sub-radial-section) {
 /* Sleek Circular Glass Back Button (Replaces pill dock) */
 .studio-back-circle {
   position: fixed;
-  bottom: 1.4rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
-  z-index: 96;
+  z-index: 120;
   width: 54px;
   height: 54px;
   border-radius: 50%;
